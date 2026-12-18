@@ -959,7 +959,7 @@ def _fmt_clock(unix_ts: int) -> str:
 # A line that reads as the chat file's own layout: a day heading ("## 2026-01-05",
 # or a member's edited "### 2026-01-05") or a message line ("**09:00 AM** Name:
 # text"), after any backslashes an earlier escape put before it.
-_LAYOUT_LINE = re.compile(r"\\*(?:#+[ \t]*\d{4}-\d{2}-\d{2}|\*\*\d{1,2}:\d{2} [AP]M\*\*)")
+_LAYOUT_LINE = re.compile(r"\\*(?:#+[ \t]*[0-9]{4}-[0-9]{2}-[0-9]{2}|\*\*[0-9]{1,2}:[0-9]{2} [AP]M\*\*)")
 
 
 def _escape_layout_lines(text: str) -> str:

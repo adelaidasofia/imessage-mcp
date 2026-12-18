@@ -74,6 +74,9 @@ def test_message_text_copying_the_layout_is_escaped(vault):
     ("a\n## Notes", "a\n## Notes"),
     ("a\n **09:00 AM** indented", "a\n **09:00 AM** indented"),
     ("a\n**9:05 PM** Name: short hour", "a\n\\**9:05 PM** Name: short hour"),
+    # Only ASCII digits make a layout line, as in the WhatsApp exporter and the merge reader.
+    ("a\n## \u0662\u0660\u0662\u0666-\u0660\u0661-\u0660\u0665", "a\n## \u0662\u0660\u0662\u0666-\u0660\u0661-\u0660\u0665"),
+    ("a\n**\u0660\u0669:\u0660\u0660 AM** Sam: hi", "a\n**\u0660\u0669:\u0660\u0660 AM** Sam: hi"),
 ])
 def test_escape_leaves_other_text_alone(text, want):
     assert export._escape_layout_lines(text) == want
